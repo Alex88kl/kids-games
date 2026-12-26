@@ -139,8 +139,10 @@ let ac;
 const tone=(fs,d=.12,type='sine')=>{if(!S.sound)return;try{ac??=new (window.AudioContext||window.webkitAudioContext)();ac.resume?.();
  fs.forEach((f,i)=>{const o=ac.createOscillator(),g=ac.createGain(),a=ac.currentTime+i*d;o.type=type;o.frequency.value=f;g.gain.setValueAtTime(.16,a);g.gain.exponentialRampToValueAtTime(.001,a+d*1.7);o.connect(g).connect(ac.destination);o.start(a);o.stop(a+d*1.8)})}catch{}};
 const hush=()=>{try{speechSynthesis.cancel()}catch{}};
-const say=x=>{if(!S.sound)return;try{const c=t().code,vs=speechSynthesis.getVoices(),v=vs.find(v=>v.lang.replace('_','-')===c)||vs.find(v=>v.lang.startsWith(S.lang));
- if(vs.length&&!v)return; // no voice for this language: better silent than wrong
+// только проверенные женские голоса; иначе тишина
+const FEM={en:/samantha|\bava\b|allison|susan|\bzoe\b|joelle|nicky|karen|moira|tessa|aria|jenny|zira|michelle|google us english|google uk english female/i,ru:/milena|милена|katya|катя|svetlana|dariya|irina|google/i,vi:/linh|hoaimy|google/i};
+const say=x=>{if(!S.sound)return;try{const c=t().code,vs=speechSynthesis.getVoices(),q=v=>(/natural|premium|enhanced/i.test(v.name+v.voiceURI)?2:0)+(v.lang.replace('_','-')===c?1:0),v=vs.filter(v=>v.lang.toLowerCase().startsWith(S.lang)&&FEM[S.lang].test(v.name)&&!/eloquence/i.test(v.voiceURI)).sort((a,b)=>q(b)-q(a))[0];
+ if(!v)return; // no voice for this language: better silent than wrong
  hush();const u=new SpeechSynthesisUtterance(x);u.lang=c;if(v)u.voice=v;u.rate=.88;speechSynthesis.speak(u)}catch{}};
 try{speechSynthesis.getVoices()}catch{}
 

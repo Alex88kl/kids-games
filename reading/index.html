@@ -137,7 +137,8 @@ function load(l){return bufs[l]??=fetch(`audio/${l}.mp3`).then(r=>{if(!r.ok)thro
 function hush(){run++;if(window.speechSynthesis)try{speechSynthesis.cancel()}catch{}if(src){try{src.stop()}catch{}src=null}document.querySelectorAll('.lit').forEach(e=>e.classList.remove('lit'))}
 // Голос самого устройства звучит лучше записи; берём его, если он есть для языка
 let mine={};
-function voices(){const V=window.speechSynthesis?speechSynthesis.getVoices():[];for(const l of LANGS){const c=V.filter(v=>v.lang.toLowerCase().replace('_','-').split('-')[0]==l&&!(l=='en'?/espeak|compact|eloquence/i:/espeak|eloquence/i).test(v.name+v.voiceURI));mine[l]=c.sort((a,b)=>good(b)-good(a))[0]}if(!$('menu').hidden)tip()}
+const FEM={en:/samantha|\bava\b|allison|susan|\bzoe\b|joelle|nicky|karen|moira|tessa|aria|jenny|zira|michelle|google us english|google uk english female/i,ru:/milena|милена|katya|катя|svetlana|dariya|irina|google/i,vi:/linh|hoaimy|google/i}; // только женские голоса
+function voices(){const V=window.speechSynthesis?speechSynthesis.getVoices():[];for(const l of LANGS){const c=V.filter(v=>v.lang.toLowerCase().replace('_','-').split('-')[0]==l&&FEM[l].test(v.name)&&!/espeak|eloquence/i.test(v.name+v.voiceURI));mine[l]=c.sort((a,b)=>good(b)-good(a))[0]}if(!$('menu').hidden)tip()}
 const good=v=>(/natural|premium|enhanced/i.test(v.name)?4:0)+(/google|samantha|milena|linh/i.test(v.name)?2:0)+(/en-us/i.test(v.lang)?1:0);
 try{voices();speechSynthesis.addEventListener('voiceschanged',voices)}catch{}
 const spoken=k=>{const slow=k[0]=='~',t=slow?k.slice(1):k,q=slow&&lang=='vi'?DATA.vi.levels.flat().find(x=>x.s&&x.w.join('')==t):0;return [q?q.s:lang=='vi'&&lv<2&&DATA.vi.sounds[t]||t.toLowerCase(),slow&&!q?.45:.8]};
@@ -147,7 +148,7 @@ function speak(k,id){return new Promise(ok=>{
   u.onstart=()=>on=true;u.onend=()=>end(on||id!=run);u.onerror=()=>end(id!=run);window._u=u;speechSynthesis.speak(u)})}
 async function clip(k,id){
   if(mine[lang]){if(await speak(k,id))return;if(id!=run)return;mine[lang]=null}
-  const c=CLIPS[lang][k];if(!c||!ctx)return;const b=await load(lang);if(!b||id!=run)return;
+  if(lang=='ru')return;const c=CLIPS[lang][k];if(!c||!ctx)return;const b=await load(lang);if(!b||id!=run)return;
   const s=src=ctx.createBufferSource();s.buffer=b;s.connect(ctx.destination);s.start(0,c[0],c[1]+.06);
   await wait(c[1]*1000+60);
 }
