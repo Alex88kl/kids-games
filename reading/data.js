@@ -1,0 +1,25 @@
+// Слова и предложения. p — картинка, w — части слова, x — лишние кусочки для «Собери», s — чтение по складам (вьетнамский)
+const DATA = {
+en: { name: 'English', find: 'Read and find the picture.', build: 'Build the word.', order: 'Put the words in order.', listen: 'Look, listen and read.', praise: ['Well done!', 'Great!', 'Good job!'], again: 'Try again.',
+  levels: [
+    [{p:'cat',w:['c','a','t'],x:['o']},{p:'hat',w:['h','a','t'],x:['i']},{p:'bat',w:['b','a','t'],x:['d']},{p:'dog',w:['d','o','g'],x:['a']},{p:'pig',w:['p','i','g'],x:['e']},{p:'sun',w:['s','u','n'],x:['a']},{p:'bed',w:['b','e','d'],x:['i']},{p:'bus',w:['b','u','s'],x:['o']}],
+    [{p:'fox',w:['f','o','x'],x:['a']},{p:'box',w:['b','o','x'],x:['i']},{p:'cup',w:['c','u','p'],x:['a']},{p:'hen',w:['h','e','n'],x:['o']},{p:'pen',w:['p','e','n'],x:['i']},{p:'web',w:['w','e','b'],x:['u']},{p:'map',w:['m','a','p'],x:['o']},{p:'nut',w:['n','u','t'],x:['e']}],
+    [{p:'fish',w:['f','i','sh'],x:['ch']},{p:'ship',w:['sh','i','p'],x:['ch']},{p:'duck',w:['d','u','ck'],x:['a']},{p:'frog',w:['f','r','o','g'],x:['a']},{p:'star',w:['s','t','ar'],x:['ee']},{p:'moon',w:['m','oo','n'],x:['ee']},{p:'bee',w:['b','ee'],x:['oo']},{p:'tree',w:['t','r','ee'],x:['ar']}],
+    [{p:['cat','hat'],w:['The','cat','has','a','hat']},{p:['dog','ball'],w:['The','dog','has','a','ball']},{p:['fox','fish'],w:['The','fox','sees','a','fish']},{p:['owl','moon'],w:['The','owl','sees','the','moon']},{p:['goat','apple'],w:['The','goat','eats','an','apple']},{p:['frog','bee'],w:['The','frog','sees','a','bee']},{p:['pig','cake'],w:['The','pig','eats','a','cake']},{p:['mouse','cheese'],w:['The','mouse','eats','cheese']}]
+  ]},
+ru: { name: 'Русский', find: 'Прочитай и найди картинку.', build: 'Собери слово.', order: 'Собери предложение.', listen: 'Смотри, слушай и читай.', praise: ['Молодец!', 'Отлично!', 'Здорово!'], again: 'Попробуй ещё раз.',
+  levels: [
+    [{p:'cat',w:['к','о','т'],x:['а']},{p:'house',w:['д','о','м'],x:['у']},{p:'cheese',w:['с','ы','р'],x:['и']},{p:'ball',w:['м','я','ч'],x:['а']},{p:'onion',w:['л','у','к'],x:['о']},{p:'nose',w:['н','о','с'],x:['е']},{p:'whale',w:['к','и','т'],x:['ы']},{p:'balloon',w:['ш','а','р'],x:['о']}],
+    [{p:'fish',w:['ры','ба'],x:['ра']},{p:'fox',w:['ли','са'],x:['ла']},{p:'moon',w:['лу','на'],x:['ло']},{p:'owl',w:['со','ва'],x:['су']},{p:'hand',w:['ру','ка'],x:['ро']},{p:'goat',w:['ко','за'],x:['ка']},{p:'rose',w:['ро','за'],x:['зу']},{p:'leg',w:['но','га'],x:['на']}],
+    [{p:'banana',w:['ба','нан'],x:['бо']},{p:'lemon',w:['ли','мон'],x:['ла']},{p:'cow',w:['ко','ро','ва'],x:['ра']},{p:'dog',w:['со','ба','ка'],x:['бу']},{p:'car',w:['ма','ши','на'],x:['му']},{p:'rocket',w:['ра','ке','та'],x:['ро']},{p:'snail',w:['у','лит','ка'],x:['ла']},{p:'turtle',w:['че','ре','па','ха'],x:['по']}],
+    [{p:['cat','hat'],w:['У','кота','шляпа']},{p:['dog','ball'],w:['У','собаки','мяч']},{p:['fox','fish'],w:['Лиса','видит','рыбу']},{p:['owl','moon'],w:['Сова','видит','луну']},{p:['goat','apple'],w:['Коза','ест','яблоко']},{p:['frog','bee'],w:['Лягушка','видит','пчелу']},{p:['pig','cake'],w:['Свинья','ест','торт']},{p:['mouse','cheese'],w:['Мышка','ест','сыр']}]
+  ]},
+vi: { name: 'Tiếng Việt', find: 'Đọc và tìm tranh đúng.', build: 'Ghép từ.', order: 'Xếp thành câu.', listen: 'Nhìn, nghe và đọc.', praise: ['Giỏi lắm!', 'Tuyệt vời!', 'Đúng rồi!'], again: 'Thử lại nhé.',
+  sounds: {c:'cờ',b:'bờ',g:'gờ',d:'dờ',nh:'nhờ',m:'mờ',ch:'chờ',h:'hờ',v:'vờ',s:'sờ',tr:'trờ'},
+  levels: [
+    [{p:'fish',w:['c','á'],x:['à'],s:'cờ, a, ca, sắc, cá.'},{p:'cow',w:['b','ò'],x:['ó'],s:'bờ, o, bo, huyền, bò.'},{p:'hen',w:['g','à'],x:['á'],s:'gờ, a, ga, huyền, gà.'},{p:'goat',w:['d','ê'],x:['ế'],s:'dờ, ê, dê.'},{p:'house',w:['nh','à'],x:['ả'],s:'nhờ, a, nha, huyền, nhà.'},{p:'hat',w:['m','ũ'],x:['ụ'],s:'mờ, u, mu, ngã, mũ.'},{p:'dog',w:['ch','ó'],x:['ò'],s:'chờ, o, cho, sắc, chó.'},{p:'flower',w:['h','oa'],x:['oà'],s:'hờ, oa, hoa.'}],
+    [{p:'cat',w:['m','èo'],x:['éo'],s:'mờ, eo, meo, huyền, mèo.'},{p:'duck',w:['v','ịt'],x:['ít'],s:'vờ, ít, vít, nặng, vịt.'},{p:'elephant',w:['v','oi'],x:['ói'],s:'vờ, oi, voi.'},{p:'tree',w:['c','ây'],x:['ấy'],s:'cờ, ây, cây.'},{p:'star',w:['s','ao'],x:['áo'],s:'sờ, ao, sao.'},{p:'ball',w:['b','óng'],x:['òng'],s:'bờ, ong, bong, sắc, bóng.'},{p:'egg',w:['tr','ứng'],x:['ừng'],s:'trờ, ưng, trưng, sắc, trứng.'},{p:'cloud',w:['m','ây'],x:['ấy'],s:'mờ, ây, mây.'}],
+    [{p:'sun',w:['mặt','trời'],x:['trăng']},{p:'moon',w:['mặt','trăng'],x:['trời']},{p:'bike',w:['xe','đạp'],x:['bay']},{p:'plane',w:['máy','bay'],x:['xe']},{p:'banana',w:['quả','chuối'],x:['táo']},{p:'apple',w:['quả','táo'],x:['chuối']},{p:'frog',w:['con','ếch'],x:['ong']},{p:'bread',w:['bánh','mì'],x:['mũ']}],
+    [{p:['cat','hat'],w:['Mèo','đội','mũ']},{p:['dog','ball'],w:['Chó','có','bóng']},{p:['fox','fish'],w:['Cáo','thấy','cá']},{p:['owl','moon'],w:['Cú','thấy','mặt','trăng']},{p:['goat','apple'],w:['Dê','ăn','táo']},{p:['frog','bee'],w:['Ếch','thấy','ong']},{p:['pig','cake'],w:['Lợn','ăn','bánh']},{p:['mouse','cheese'],w:['Chuột','ăn','phô','mai']}]
+  ]}
+};
