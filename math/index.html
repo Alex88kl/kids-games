@@ -84,6 +84,8 @@ svg{display:block;width:100%;height:auto;overflow:visible}
 .string{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 4px;align-items:center}
 .bead{width:clamp(44px,10.5vw,74px)}
 .bead.q{height:clamp(44px,10.5vw,74px);border:5px dashed #fff;border-radius:50%;display:grid;place-items:center;color:#fff;font-size:30px;font-weight:900}
+.duel .ex{font-size:clamp(34px,8vw,64px);white-space:nowrap}
+.schools{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;width:100%}.school{display:grid;gap:6px;background:#ffffff2e;border-radius:99px;padding:12px 20px;flex:0 1 auto}.school .thing{width:clamp(38px,10vw,76px)}
 .octo{width:clamp(120px,24vw,190px)}
 .bal{width:min(100%,600px)}.bal .mv{transition:transform .5s}.bal text{font:900 20px Nunito,sans-serif;text-anchor:middle}
 .end{text-align:center;color:#fff;margin:auto;display:grid;gap:16px;justify-items:center;padding:16px}
@@ -102,21 +104,21 @@ const T={
 ru:{code:'ru-RU',title:'Острова чисел',sound:'Звук и голос',listen:'Послушать ещё раз',home:'На острова',level:'Уровень',
  names:{fish:'Рыбки',crab:'Ракушки краба',croc:'Голодный крокодил',octo:'Бусы осьминога',scale:'Черепашьи весы'},
  skills:{fish:'Счёт',crab:'Плюс и минус',croc:'Больше и меньше',octo:'Узоры и ряды',scale:'Поровну'},
- fish:'Сколько здесь рыбок?',add:'Сколько всего ракушек?',sub:'Сколько ракушек осталось?',croc:'Где рыбок больше? Накорми крокодила!',sign:'Какой знак поставить?',bead:'Какая бусина следующая?',num:'Какое число пропущено?',scale:'Добавь гирьки, чтобы весы стояли ровно',
+ fish:'Сколько здесь рыбок?',add:'Сколько всего ракушек?',sub:'Сколько ракушек осталось?',croc:'Где рыбок больше? Накорми крокодила!',sign:'Какой знак поставить?',calc:'Сколько получится?',group:'Сколько всего рыбок? Считай стайками',bead:'Какая бусина следующая?',num:'Какое число пропущено?',gap:'Какое число пропущено?',scale:'Добавь гирьки, чтобы весы стояли ровно',
  plus:'плюс',minus:'минус',eq:'равно',gt:'больше, чем',lt:'меньше, чем',same:(a)=>`поровну: ${a} и ${a}`,
  yes:['Верно!','Молодец!','Отлично!','Здорово!'],no:'Почти! Попробуй ещё',heavy:'Многовато! Нажми на гирьку, чтобы убрать',next:'Дальше',again:'Ещё раз',harder:'Сложнее',won:'Ракушка твоя!',first:(a,b)=>`С первого раза: ${a} из ${b}`,
  n:'ноль один два три четыре пять шесть семь восемь девять десять одиннадцать двенадцать тринадцать четырнадцать пятнадцать шестнадцать семнадцать восемнадцать девятнадцать двадцать'.split(' ')},
 en:{code:'en-US',title:'Number Islands',sound:'Sound and voice',listen:'Listen again',home:'Islands',level:'Level',
  names:{fish:'Little fish',crab:'Crab’s shells',croc:'Hungry croc',octo:'Octopus beads',scale:'Turtle scales'},
  skills:{fish:'Counting',crab:'Plus and minus',croc:'More and less',octo:'Patterns',scale:'Equal sides'},
- fish:'How many fish are here?',add:'How many shells altogether?',sub:'How many shells are left?',croc:'Where are there more fish? Feed the croc!',sign:'Which sign goes here?',bead:'Which bead comes next?',num:'Which number is missing?',scale:'Add weights to balance the scales',
+ fish:'How many fish are here?',add:'How many shells altogether?',sub:'How many shells are left?',croc:'Where are there more fish? Feed the croc!',sign:'Which sign goes here?',calc:'What does it make?',group:'How many fish in all? Count by groups',bead:'Which bead comes next?',num:'Which number is missing?',gap:'Which number is missing?',scale:'Add weights to balance the scales',
  plus:'plus',minus:'minus',eq:'equals',gt:'is more than',lt:'is less than',same:(a)=>`the same: ${a} and ${a}`,
  yes:['Correct!','Well done!','Great!','Super!'],no:'Almost! Try again',heavy:'Too heavy! Tap a weight to take it off',next:'Next',again:'Play again',harder:'Harder',won:'You won a shell!',first:(a,b)=>`Right first time: ${a} of ${b}`,
  n:'zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen twenty'.split(' ')},
 vi:{code:'vi-VN',title:'Quần đảo số',sound:'Âm thanh và giọng đọc',listen:'Nghe lại',home:'Về đảo',level:'Mức',
  names:{fish:'Đàn cá nhỏ',crab:'Vỏ sò của cua',croc:'Cá sấu đói',octo:'Chuỗi hạt bạch tuộc',scale:'Cân của rùa'},
  skills:{fish:'Đếm',crab:'Cộng và trừ',croc:'Nhiều hơn, ít hơn',octo:'Quy luật',scale:'Bằng nhau'},
- fish:'Có bao nhiêu con cá?',add:'Có tất cả bao nhiêu vỏ sò?',sub:'Còn lại bao nhiêu vỏ sò?',croc:'Bên nào nhiều cá hơn? Cho cá sấu ăn nào!',sign:'Điền dấu nào?',bead:'Hạt nào tiếp theo?',num:'Số nào còn thiếu?',scale:'Thêm quả cân để cân thăng bằng',
+ fish:'Có bao nhiêu con cá?',add:'Có tất cả bao nhiêu vỏ sò?',sub:'Còn lại bao nhiêu vỏ sò?',croc:'Bên nào nhiều cá hơn? Cho cá sấu ăn nào!',sign:'Điền dấu nào?',calc:'Kết quả là bao nhiêu?',group:'Có tất cả bao nhiêu con cá? Hãy đếm theo đàn',bead:'Hạt nào tiếp theo?',num:'Số nào còn thiếu?',gap:'Số nào còn thiếu?',scale:'Thêm quả cân để cân thăng bằng',
  plus:'cộng',minus:'trừ',eq:'bằng',gt:'lớn hơn',lt:'nhỏ hơn',same:(a)=>`bằng nhau: ${a} và ${a}`,
  yes:['Đúng rồi!','Giỏi lắm!','Tuyệt vời!','Hay quá!'],no:'Gần đúng rồi! Thử lại nhé',heavy:'Nặng quá! Chạm vào quả cân để bỏ ra',next:'Tiếp theo',again:'Chơi lại',harder:'Khó hơn',won:'Con được một vỏ sò!',first:(a,b)=>`Đúng ngay lần đầu: ${a} trên ${b}`,
  n:['không','một','hai','ba','bốn','năm','sáu','bảy','tám','chín','mười','mười một','mười hai','mười ba','mười bốn','mười lăm','mười sáu','mười bảy','mười tám','mười chín','hai mươi']}};
@@ -127,7 +129,9 @@ const load=()=>{try{return JSON.parse(localStorage.getItem('islands-v1'))||{}}ca
 const old=load(),S={lang:T[old.lang]?old.lang:'ru',sound:old.sound!==false,won:old.won&&typeof old.won==='object'?old.won:{}};
 const save=()=>{try{localStorage.setItem('islands-v1',JSON.stringify(S))}catch{}};
 let st=null; // the round being played; null on the map
-const t=()=>T[S.lang],word=n=>t().n[n]??String(n);
+const TENS={ru:'двадцать тридцать сорок пятьдесят шестьдесят семьдесят восемьдесят девяносто сто'.split(' '),en:['twenty','thirty','forty','fifty','sixty','seventy','eighty','ninety','one hundred'],vi:['hai mươi','ba mươi','bốn mươi','năm mươi','sáu mươi','bảy mươi','tám mươi','chín mươi','một trăm']};
+const t=()=>T[S.lang],word=n=>{const w=t().n;if(w[n])return w[n];if(n<0||n>100)return String(n);const a=TENS[S.lang][Math.floor(n/10)-2],u=n%10;
+ return !u?a:a+(S.lang==='en'?'-':' ')+(S.lang==='vi'&&u===1?'mốt':S.lang==='vi'&&u===5?'lăm':w[u])};
 const total=()=>GAMES.reduce((s,g)=>s+[1,2,3].filter(l=>S.won[g+l]).length,0);
 
 /* ---------- sound ---------- */
@@ -165,23 +169,41 @@ const house=svg('<path d="M50 10 6 50H18V88H42V62H58V88H82V50H94Z" fill="current
 const R=(a,b)=>a+Math.floor(Math.random()*(b-a+1)),pick=a=>a[R(0,a.length-1)];
 const mix=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=R(0,i);[a[i],a[j]]=[a[j],a[i]]}return a};
 const near=(n,k,lo=0,d=1)=>{const c=[];for(let i=1;c.length<k+1;i++){if(n-i*d>=lo)c.push(n-i*d);c.push(n+i*d)}return mix([n,...mix(c.slice(0,k+1)).slice(0,k-1)])};
+const sum=(x,op,y)=>op==='+'?x+y:x-y;
 const make={
- fish(l){const n=l===1?R(1,5):l===2?R(5,10):R(11,20);return{k:'fish',a:n,col:R(0,3),o:near(n,l===1?3:4,1)}},
- crab(l){const m=[5,10,20][l-1],sub=l>1&&Math.random()<.5;let a,b;
-  if(sub){a=R(l===3?11:4,m);b=R(1,l===3?9:a-1)}else{const s=R(l===3?11:l===2?5:2,m);a=R(Math.max(1,l===3?s-10:1),Math.min(s-1,l===3?10:s-1));b=s-a}
-  const r=sub?a-b:a+b;return{k:sub?'sub':'add',x:a,y:b,a:r,o:near(r,l===1?3:4)}},
- croc(l){if(l===3){const x=R(3,20),y=Math.random()<.25?x:pick([R(1,20),x>9?+String(x).split('').reverse().join('')%21:R(1,20)]);return{k:'sign',x,y,a:x>y?'>':x<y?'<':'=',o:['<','=','>']}}
-  let x,y;do{x=R(1,l===1?6:10);y=R(1,l===1?6:10)}while(l===1?Math.abs(x-y)<2:x===y||Math.abs(x-y)>3);return{k:'croc',x,y,a:x>y?0:1}},
- octo(l){if(l===3){const d=pick([1,2,2,5,10,-1,-2]),n=5,s=d===5||d===10?d*R(1,3):d<0?R(9,18):R(1,8),q=Array.from({length:n},(_,i)=>s+i*d),h=R(1,n-1);return{k:'num',q,h,a:q[h],o:near(q[h],4,0,Math.abs(d)===10?5:1)}}
-  const form=pick(l===1?['AB','AB','AAB','ABB']:['ABC','AABB','ABAC','ABCC']),cs=mix([0,1,2,3,4]),ss=mix([0,1,2,3]),B=[0,1,2].map(i=>l===1?[0,cs[i]]:[ss[i],cs[i]]),p=form.length,n=p*2+(p===2?R(0,1):R(0,p-1));
-  const at=i=>B['ABC'.indexOf(form[i%p])],q=Array.from({length:n},(_,i)=>at(i)),used=l===1?2:new Set(form).size;
-  const o=B.slice(0,Math.max(used,3));return{k:'bead',q,a:String(at(n)),o:mix(o)}},
- scale(l){const n=l===1?R(2,6):l===2?R(5,10):R(11,20),f=l===2?R(1,n-1):0;return{k:'scale',a:n,f,w:[],bag:[[1,2],[1,2,3],[1,2,5,10]][l-1]}}};
-const key=q=>JSON.stringify([q.k,q.x,q.y,q.a,q.q,q.f]);
+ fish(l){if(l===3){const e=R(2,5),g=R(e===2?5:e===3?4:3,e===2?8:6),n=g*e;return{k:'group',x:g,y:e,a:n,o:near(n,4,1)}}
+  const n=l===1?R(6,12):R(11,20);return{k:'fish',a:n,col:R(0,3),o:near(n,4,1)}},
+ crab(l){
+  if(l===3){const m=R(0,2);
+   if(m<2){const big=R(9,20),y=R(2,Math.min(9,big-2)),op=m?'+':'-',x=m?big-y:big;return{k:'gap',x,op,y,r:sum(x,op,y),a:y,o:near(y,4,1)}} // 7 + ? = 12
+   const op=pick(['+','-']),round=Math.random()<.5;let x,y; // 30 + 20, 34 + 5: never across a ten
+   if(round){x=R(2,8)*10;y=R(1,op==='+'?10-x/10:x/10-1)*10}else{const u=op==='+'?R(1,7):R(2,9);x=R(2,9)*10+u;y=op==='+'?R(1,9-u):R(1,u)}
+   const a=sum(x,op,y);return{k:'calc',x,op,y,r:a,a,o:mix([a,...mix(round?[a-10,a+10,a>20?a-20:a+20,a+1,a-1]:[a-10,a+10,a-1,a+1]).filter(n=>n>=0&&n<=100).slice(0,3)])}}
+  const sub=Math.random()<.5;let a,b;
+  if(l===1){if(sub){a=R(5,10);b=R(1,a-1)}else{const s=R(5,10);a=R(1,s-1);b=s-a}}
+  else if(sub){a=R(11,18);b=R(a-9,9)}else{a=R(3,9);b=R(11-a,9)} // always across ten
+  const r=sub?a-b:a+b;return{k:sub?'sub':'add',x:a,y:b,a:r,o:near(r,4)}},
+ croc(l){
+  if(l===1){let x,y;do{x=R(3,12);y=R(3,12)}while(x===y||Math.abs(x-y)>2);return{k:'croc',x,y,a:x>y?0:1}}
+  let x,y,e;
+  if(l===2){x=R(11,60);y=Math.random()<.2?x:pick([R(11,60),x+R(1,3),x%10?x%10*10+Math.floor(x/10):x-1])} // 25 and 52
+  else{const op=pick(['+','-']),p=op==='+'?R(2,9):R(11,18),q=op==='+'?R(2,9):R(2,7);x=sum(p,op,q);y=Math.max(0,x+pick([0,0,-1,1,-2,2]));e=[p,op,q]} // 5 + 3 and 9
+  return{k:'sign',x,y,e,a:x>y?'>':x<y?'<':'=',o:['<','=','>']}},
+ octo(l){
+  if(l>1){const n=5;let q,ds;
+   if(l===2){const d=pick([2,2,5,10,-1,-2]),s=d===5||d===10?d*R(1,3):d<0?R(10,20):R(1,10);q=Array.from({length:n},(_,i)=>s+i*d);ds=d===10?5:1}
+   else{const m=R(0,3),s=R(1,m===2?6:9),d=pick(m?[-3,-4,-5]:[3,4]);ds=1;const top=R(21,30);
+    q=m<2?Array.from({length:n},(_,i)=>(m?top:s)+i*d):m===2?[0,1,3,6,10].map(i=>s+i):[1,2,4,8,16].map(i=>i*(1+s%3))} // steps of 3-5, growing steps, doubling
+   const h=R(l===3?2:1,n-1);return{k:'num',q,h,a:q[h],o:near(q[h],4,0,ds)}}
+  const form=pick(['ABC','AABB','ABAC','ABCC']),cs=mix([0,1,2,3,4]),ss=mix([0,1,2,3]),B=[0,1,2].map(i=>[ss[i],cs[i]]),p=form.length,n=p*2+R(0,p-1);
+  const at=i=>B['ABC'.indexOf(form[i%p])];return{k:'bead',q:Array.from({length:n},(_,i)=>at(i)),a:String(at(n)),o:mix(B)}},
+ scale(l){const n=l===1?R(6,12):l===2?R(13,20):R(21,35),f=l===1?R(1,n-3):l===2?R(2,6):R(4,12);return{k:'scale',a:n,f,w:[],bag:[[1,2,3],[1,2,5],[3,5,10]][l-1]}}};
+const key=q=>JSON.stringify([q.k,q.e,q.op,q.x,q.y,q.a,q.q,q.f]);
 const nextQ=()=>{let q,i=0;do q=make[st.g](st.l);while(st.seen.includes(key(q))&&++i<40);st.seen.push(key(q));Object.assign(st,{q,no:[],done:false,tap:[],msg:'',miss:false})};
-const ask=()=>{const q=st.q;return t()[q.k]+(q.k==='add'||q.k==='sub'?` ${word(q.x)} ${q.k==='add'?t().plus:t().minus} ${word(q.y)}`:q.k==='sign'?` ${word(q.x)}, ${word(q.y)}`:'')};
-const cmp=(x,y)=>x===y?t().same(word(x)):`${word(x)} ${x>y?t().gt:t().lt} ${word(y)}`;
-const tell=q=>q.k==='fish'||q.k==='num'?word(q.a):q.k==='add'||q.k==='sub'?`${word(q.x)} ${q.k==='add'?t().plus:t().minus} ${word(q.y)} ${t().eq} ${word(q.a)}`:q.k==='croc'||q.k==='sign'?cmp(q.x,q.y):q.k==='scale'?`${[...(q.f?[q.f]:[]),...q.w].map(word).join(` ${t().plus} `)} ${t().eq} ${word(q.a)}`:'';
+const plus=q=>q.k==='add'?'+':q.k==='sub'?'-':q.k==='calc'?q.op:'',expr=(x,op,y)=>`${word(x)} ${op==='+'?t().plus:t().minus} ${word(y)}`,left=q=>q.e?expr(...q.e):word(q.x);
+const ask=()=>{const q=st.q;return t()[q.k]+(plus(q)?' '+expr(q.x,plus(q),q.y):q.k==='sign'?` ${left(q)}, ${word(q.y)}`:'')};
+const cmp=(x,y,l=word(x))=>x===y?(l===word(x)?t().same(l):`${l} ${t().eq} ${word(y)}`):`${l} ${x>y?t().gt:t().lt} ${word(y)}`;
+const tell=q=>q.k==='fish'||q.k==='group'||q.k==='num'?word(q.a):plus(q)||q.k==='gap'?`${expr(q.x,plus(q)||q.op,q.y)} ${t().eq} ${word(q.r??q.a)}`:q.k==='croc'||q.k==='sign'?cmp(q.x,q.y,left(q)):q.k==='scale'?`${[...(q.f?[q.f]:[]),...q.w].map(word).join(` ${t().plus} `)} ${t().eq} ${word(q.a)}`:'';
 
 /* ---------- screens ---------- */
 const app=document.getElementById('app');
@@ -204,10 +226,14 @@ const sumText=q=>{const p=load2(q).map(([n])=>n),s=weigh(q).s;return p.length?(p
 const opts=(o,f=x=>x,id=x=>x)=>`<div class="opts">${o.map(x=>{const v=String(id(x));return `<button class="opt ${st.no.includes(v)?'no':''} ${st.done&&v===String(st.q.a)?'yes':''}" data-opt="${v}" ${st.done||st.no.includes(v)?'disabled':''}>${f(x)}</button>`}).join('')}</div>`;
 const scene=()=>{const q=st.q,d=st.done,ans=d?`<em>${q.a}</em>`:'<em>?</em>';
  if(q.k==='fish')return[`<div class="grid" style="max-width:${q.a>10?560:620}px;grid-template-columns:repeat(${Math.min(5,q.a)},minmax(0,120px));justify-content:center">${things(q.a,()=>fish(q.col),0,q.a,1)}</div>`,opts(q.o)];
+ const m=o=>o==='-'?'−':'+';
+ if(q.k==='group')return[`<div class="schools">${Array.from({length:q.x},(_,g)=>`<div class="school" style="grid-template-columns:repeat(${q.y},clamp(38px,10vw,76px))">${things(q.y,()=>fish(g),g*q.y,q.y,1)}</div>`).join('')}</div>${d?`<div class="eq" style="font-size:34px">${Array(q.x).fill(q.y).join(' + ')} = ${ans}</div>`:''}`,opts(q.o)];
+ if(q.k==='calc')return[`<div class="octo">${svg(crabG)}</div><div class="eq">${q.x} ${m(q.op)} ${q.y} = ${ans}</div>`,opts(q.o)];
+ if(q.k==='gap'){const big=Math.max(q.x,q.r),known=big-q.a;return[`${st.no.length?`<div class="tray" style="width:100%;flex:none;max-width:380px"><div class="grid">${Array.from({length:big},(_,i)=>i<known?shell():svg(shellG('#7fb0ff','#3f7bff'))).join('')}</div></div>`:`<div class="octo">${svg(crabG)}</div>`}<div class="eq">${q.x} ${m(q.op)} ${ans} = ${q.r}</div>`,opts(q.o)]}
  if(q.k==='add')return[`<div class="sum ${q.a>7?'big':''}">${tray(q.x,0)}<span class="sign">+</span>${tray(q.y,q.x)}</div><div class="eq">${q.x} + ${q.y} = ${ans}</div>`,opts(q.o)];
  if(q.k==='sub')return[`<div class="sum">${tray(q.x,0,q.x-q.y)}</div><div class="eq">${q.x} − ${q.y} = ${ans}</div>`,opts(q.o)];
  if(q.k==='croc')return[`<div class="duel">${pool(q.x,0)}<div class="croc ${!d?'w':q.a===0?'l':''}">${svg(crocG)}</div>${pool(q.y,1)}</div>`,''];
- if(q.k==='sign')return[`<div class="duel" style="max-width:640px"><div class="eq big">${q.x}</div>${d&&q.a!=='='?`<div class="croc ${q.a==='>'?'l':''}">${svg(crocG)}</div>`:`<div class="eq">${ans}</div>`}<div class="eq big">${q.y}</div></div>${d?`<div class="eq">${q.x} <em>${q.a.replace('<','&lt;')}</em> ${q.y}</div>`:''}`,opts(q.o,x=>x.replace('<','&lt;'))];
+ if(q.k==='sign')return[`<div class="duel" style="max-width:640px"><div class="eq big ${q.e?"ex":""}">${q.e?`${q.e[0]} ${m(q.e[1])} ${q.e[2]}`:q.x}</div>${d&&q.a!=='='?`<div class="croc ${q.a==='>'?'l':''}">${svg(crocG)}</div>`:`<div class="eq">${ans}</div>`}<div class="eq big">${q.y}</div></div>${d?`<div class="eq">${q.e?`${q.e[0]} ${m(q.e[1])} ${q.e[2]}`:q.x} <em>${q.a.replace('<','&lt;')}</em> ${q.y}</div>`:''}`,opts(q.o,x=>x.replace('<','&lt;'))];
  if(q.k==='bead')return[`<div class="octo">${svg(octoG)}</div><div class="string">${q.q.map(b=>`<span class="bead">${bead(b)}</span>`).join('')}${d?`<span class="bead pop">${bead(q.o.find(b=>String(b)===q.a))}</span>`:'<span class="bead q">?</span>'}</div>`,opts(q.o,bead,String)];
  if(q.k==='num')return[`<div class="octo">${svg(octoG)}</div><div class="string" style="gap:10px">${q.q.map((n,i)=>i===q.h&&!d?'<span class="bead q">?</span>':`<span class="bead" style="position:relative">${svg(`<circle cx="50" cy="50" r="46" fill="${i===q.h?'#ffd23f':'#fffaf0'}"/><text x="50" y="65" text-anchor="middle" font-size="42" font-weight="900" fill="#17324d">${n}</text>`)}</span>`).join('')}</div>`,opts(q.o)];
  return[`${balance(q)}<div class="eq" id="sumt" style="font-size:36px">${sumText(q)}</div>`,`<div class="opts">${q.bag.map(n=>`<button class="opt" data-w="${n}" aria-label="+${n}" ${d?'disabled':''}>${svg(wt(n,1,1),'0 0 32 32')}</button>`).join('')}</div>`]};
@@ -220,7 +246,7 @@ const draw=()=>{const f=document.activeElement?.id;document.documentElement.lang
 const start=(g,l)=>{st={g,l,i:0,first:0,seen:[],end:false};nextQ();draw();scrollTo(0,0);say(ask())};
 const right=()=>{st.done=true;st.tap=[];if(!st.miss)st.first++;const y=pick(t().yes),w=tell(st.q);st.msg=y+(w?' '+w[0].toUpperCase()+w.slice(1):'');draw();document.getElementById('next')?.focus({preventScroll:true});document.getElementById('next')?.scrollIntoView({block:'nearest'});tone([523,659,784]);say(y+' '+w)};
 const wrong=v=>{st.no.push(v);st.miss=true;st.msg=t().no;
- if(st.no.length>1&&['fish','add','sub'].includes(st.q.k))st.tap=Array.from({length:st.q.a},(_,i)=>i); // second miss: count them for her
+ if(st.no.length>1&&['fish','group','add','sub'].includes(st.q.k))st.tap=Array.from({length:st.q.a},(_,i)=>i); // second miss: count them for her
  draw();tone([300,250],.14);say(t().no)};
 const answer=v=>st.done||(String(v)===String(st.q.a)?right():wrong(v));
 const moved=()=>{const q=st.q,w=weigh(q),$=i=>document.getElementById(i);if(w.s>q.a)st.miss=true;
