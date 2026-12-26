@@ -99,7 +99,7 @@ footer{padding:0 16px 20px;text-align:center;font-size:14px}
   <header><button class="ico" id="toHome" aria-label="На главную"></button><h2 id="mt"></h2></header>
   <div id="levels"></div>
   <p id="tip" hidden></p>
-  <footer>Картинки: Noto Emoji. Голоса: Kokoro, Piper (Dmitri; VAIS-1000, <a href="https://creativecommons.org/licenses/by/4.0/" style="color:inherit">CC BY 4.0</a>, записи обрезаны и склеены).</footer>
+  <footer>Картинки: Noto Emoji. Голоса: Kokoro, Supertonic (F2), Piper (VAIS-1000, <a href="https://creativecommons.org/licenses/by/4.0/" style="color:inherit">CC BY 4.0</a>, записи обрезаны и склеены).</footer>
 </main>
 <main id="play" hidden>
   <header><button class="ico" id="toMenu" aria-label="Назад"></button><div id="dots"></div></header>
@@ -107,7 +107,7 @@ footer{padding:0 16px 20px;text-align:center;font-size:14px}
 </main>
 <div id="note" role="status" hidden></div>
 <script src="data.js"></script>
-<script src="clips.js"></script>
+<script src="clips.js?v=2"></script>
 <script>
 {
 const $=i=>document.getElementById(i), LANGS=['en','ru','vi'], KEY='read3';
@@ -133,11 +133,11 @@ const wait=ms=>new Promise(r=>setTimeout(r,ms));
 let ctx,src,bufs={};
 function note(t){$('note').textContent=t;$('note').hidden=!t}
 function audio(){ctx??=new (window.AudioContext||window.webkitAudioContext)();try{navigator.audioSession.type='playback'}catch{}if(ctx.state!='running')ctx.resume().catch(()=>{})}
-function load(l){return bufs[l]??=fetch(`audio/${l}.mp3`).then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()}).then(b=>new Promise((a,z)=>ctx.decodeAudioData(b,a,z))).then(b=>{note('');return b}).catch(()=>{delete bufs[l];note('Звук не загрузился. Проверьте интернет и нажмите ещё раз.')})}
+function load(l){return bufs[l]??=fetch(`audio/${l}.mp3?v=2`).then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()}).then(b=>new Promise((a,z)=>ctx.decodeAudioData(b,a,z))).then(b=>{note('');return b}).catch(()=>{delete bufs[l];note('Звук не загрузился. Проверьте интернет и нажмите ещё раз.')})}
 function hush(){run++;if(window.speechSynthesis)try{speechSynthesis.cancel()}catch{}if(src){try{src.stop()}catch{}src=null}document.querySelectorAll('.lit').forEach(e=>e.classList.remove('lit'))}
-// Голос самого устройства звучит лучше записи; берём его, если он есть для языка
+// Голос самого устройства берём только для вьетнамского
 let mine={};
-const FEM={en:/samantha|\bava\b|allison|susan|\bzoe\b|joelle|nicky|karen|moira|tessa|aria|jenny|zira|michelle|google us english|google uk english female/i,ru:/milena|милена|katya|катя|svetlana|dariya|irina|google/i,vi:/linh|hoaimy|google/i}; // только женские голоса
+const FEM={en:/(?!)/,ru:/(?!)/,vi:/linh|hoaimy|google/i}; // английский и русский звучат с записи, вьетнамский — женским голосом устройства
 function voices(){const V=window.speechSynthesis?speechSynthesis.getVoices():[];for(const l of LANGS){const c=V.filter(v=>v.lang.toLowerCase().replace('_','-').split('-')[0]==l&&FEM[l].test(v.name)&&!/espeak|eloquence/i.test(v.name+v.voiceURI));mine[l]=c.sort((a,b)=>good(b)-good(a))[0]}if(!$('menu').hidden)tip()}
 const good=v=>(/natural|premium|enhanced/i.test(v.name)?4:0)+(/google|samantha|milena|linh/i.test(v.name)?2:0)+(/en-us/i.test(v.lang)?1:0);
 try{voices();speechSynthesis.addEventListener('voiceschanged',voices)}catch{}
@@ -148,7 +148,7 @@ function speak(k,id){return new Promise(ok=>{
   u.onstart=()=>on=true;u.onend=()=>end(on||id!=run);u.onerror=()=>end(id!=run);window._u=u;speechSynthesis.speak(u)})}
 async function clip(k,id){
   if(mine[lang]){if(await speak(k,id))return;if(id!=run)return;mine[lang]=null}
-  if(lang=='ru')return;const c=CLIPS[lang][k];if(!c||!ctx)return;const b=await load(lang);if(!b||id!=run)return;
+  const c=CLIPS[lang][k];if(!c||!ctx)return;const b=await load(lang);if(!b||id!=run)return;
   const s=src=ctx.createBufferSource();s.buffer=b;s.connect(ctx.destination);s.start(0,c[0],c[1]+.06);
   await wait(c[1]*1000+60);
 }
@@ -170,7 +170,7 @@ function menu(l){
   lang=l;show('menu');$('mt').textContent=DATA[l].name;
   tip();$('levels').innerHTML=DATA[l].levels.map((L,i)=>{lv=i;return `<section class="lev"><div><h3>${TITLES[l][i]}</h3><p lang="${l}">${i==3?full(L[0])+'.':L.slice(0,3).map(full).join(', ')}</p></div><div class="acts">${ACTS.map(([a,t,ic])=>`<button data-l="${i}" data-a="${a}" class="${done[l+i+a]?'on':''}">${I[ic]}${t}${I.star}</button>`).join('')}</div></section>`}).join('');
 }
-function tip(){const no=!mine[lang];$('tip').hidden=!no;if(no)$('tip').textContent='Для родителей: на этом устройстве нет своего голоса для этого языка, поэтому звучит запись.'+(lang=='vi'?' Короткие вьетнамские слова в ней слышны нечётко. Чище будет на телефоне, планшете или в браузере Edge.':'')}
+function tip(){const no=lang=='vi'&&!mine[lang];$('tip').hidden=!no;if(no)$('tip').textContent='Для родителей: на этом устройстве нет своего голоса для этого языка, поэтому звучит запись.'+(lang=='vi'?' Короткие вьетнамские слова в ней слышны нечётко. Чище будет на телефоне, планшете или в браузере Edge.':'')}
 function start(i,a){lv=i;act=a;n=0;items=a=='listen'?DATA[lang].levels[i]:shuf(DATA[lang].levels[i]);audio();load(lang);show('play');step(true)}
 const ask=t=>`<button id="ask" lang="${lang}">${I.ear}${t}</button>`;
 const END='.';
