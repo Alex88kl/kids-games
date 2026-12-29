@@ -1,0 +1,87 @@
+:root{color-scheme:light;--ink:#27348b;--paper:#fffdf5;--line:#a9cdee73;--desk:#3f9a78;--red:#d93a34;--sun:#ffd23f;--ok:#1d7a3c}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--desk) repeating-linear-gradient(0deg,#ffffff1f 0 2px,#0000 2px 56px);color:var(--ink);font:600 18px/1.35 Playpen,"Comic Sans MS",sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:pointer;touch-action:manipulation}
+:focus-visible{outline:4px solid var(--red);outline-offset:3px}
+h1,h2,p{margin:0;text-wrap:balance}
+img,svg{display:block;width:100%;height:auto}
+#app{min-height:100%;display:flex}
+
+/* раскрытая тетрадь: слева задание, справа рабочая страница */
+.book{flex:1;display:grid;grid-template-columns:minmax(0,36fr) 34px minmax(0,64fr);padding:14px;min-height:100vh;min-height:100dvh}
+.page{background:var(--paper) linear-gradient(var(--line) 1.5px,#0000 1.5px) 0 0/28px 28px;background-image:linear-gradient(var(--line) 1.5px,#0000 1.5px),linear-gradient(90deg,var(--line) 1.5px,#0000 1.5px);display:flex;flex-direction:column}
+.l{border-radius:22px 0 0 22px;padding:16px 14px 16px 22px;gap:12px;box-shadow:-5px 7px 0 #1e5c46}
+.r{border-radius:0 22px 22px 0;padding:18px 24px 18px 14px;box-shadow:5px 7px 0 #1e5c46}
+.coil{background:radial-gradient(circle at 5px 50%,#1e5c46 4px,#0000 4.6px),radial-gradient(circle at calc(100% - 5px) 50%,#1e5c46 4px,#0000 4.6px),linear-gradient(#0000 38%,#e9edf2 38% 48%,#8b95a8 48% 60%,#0000 60%),linear-gradient(90deg,#e8e3d2,var(--paper) 40% 60%,#e8e3d2);background-size:100% 34px,100% 34px,100% 34px,100% 100%;box-shadow:0 7px 0 #1e5c46}
+
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+/* рамка, как нарисованная ручкой */
+.ico,.lv,.lang button,.tool,.go,.msg,.opt,.card,.tile{border:3px solid var(--ink);border-radius:26px 14px 24px 12px/14px 24px 12px 26px;background:#fff}
+.ico{width:52px;height:52px;display:grid;place-items:center;flex:none}.ico svg{width:30px}
+.sp{margin-left:auto}
+.lang{display:flex;gap:6px}.lang button{min-width:52px;height:46px;padding:0 8px;font-size:17px}
+.lang [aria-pressed=true],.lv[aria-pressed=true]{background:var(--ink);color:#fff}
+.lv{width:48px;height:48px;font-size:21px;font-weight:700}
+.ticks{display:flex;gap:3px}.ticks svg{width:27px}
+h1{font-size:clamp(30px,3.7vw,46px);line-height:1.08;font-weight:800;color:var(--red)}
+.name{font-size:clamp(25px,2.7vw,34px);line-height:1.1;font-weight:800;color:var(--red)}
+.ask{display:flex;gap:12px;align-items:flex-start}
+.ask h2{flex:1;font-size:clamp(20px,2.05vw,25px);line-height:1.34;font-weight:600;text-wrap:pretty;outline:none}
+.say{background:var(--sun)}
+.tools{display:flex;flex-wrap:wrap;gap:10px}
+.tool{min-width:56px;height:56px;display:grid;place-items:center;padding:0 8px}.tool svg{width:32px}
+.pen{width:58px;height:66px;display:grid;place-items:center;border-radius:16px}.pen svg{width:30px;transition:transform .15s}.pen[aria-pressed=true]{background:#ffd23f8c}.pen[aria-pressed=true] svg{transform:translateY(-6px) scale(1.14)}
+.foot{margin-top:auto;display:grid;gap:12px;align-content:end}
+.msg{padding:9px 14px;font-size:clamp(18px,1.9vw,22px);line-height:1.3}.msg:empty{display:none}.msg.ok{background:var(--ok);border-color:var(--ok);color:#fff}
+.go{background:var(--sun);min-height:64px;padding:6px 26px;font-size:24px;font-weight:800}
+.go.alt{background:#fff;font-size:19px;min-height:54px}
+.go:active,.ico:active,.tool:active,.opt:active,.card:active,.tile:active,.lv:active{transform:translateY(3px)}
+
+/* главная: наклейки и шесть заданий */
+.album{flex:1;container-type:size;min-height:150px}
+.spots{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;height:100%;grid-auto-rows:1fr;align-items:center;justify-items:center}
+.spots button,.spots span{width:min(100%,84px);width:min(30cqw,15.2cqh,96px);aspect-ratio:1;display:grid;place-items:center}
+.spots span svg{width:92%}
+.stk img{filter:drop-shadow(2px 0 0 #fff) drop-shadow(-2px 0 0 #fff) drop-shadow(0 2px 0 #fff) drop-shadow(0 -2px 0 #fff) drop-shadow(1px 3px 2px #27348b59)}
+.spots button:nth-child(odd){transform:rotate(-7deg)}.spots button:nth-child(3n){transform:rotate(6deg)}
+.count{font-size:20px}
+.tiles{flex:1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;align-items:stretch}
+.tile{padding:10px 8px 12px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;text-align:center;transition:transform .2s}
+@media(hover:hover){.tile:hover{transform:rotate(-1.2deg) scale(1.02)}}
+.tile>svg{width:min(100%,25vh);max-width:200px}
+.tile b{font-size:clamp(20px,2.1vw,26px);line-height:1.1;font-weight:800}.tile small{font-size:15.5px;line-height:1.25;font-weight:500}
+
+/* рабочая страница */
+.work{flex:1;container-type:size;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;min-height:min(120vw,500px)}
+@media(min-width:801px){.work{min-height:0}}
+.fit{width:min(100%,calc(82vh*var(--r)));width:min(100cqw,calc((100cqh - var(--x,0px))*var(--r)));flex:none}
+.drag{touch-action:none}.drag *{pointer-events:none}
+svg text{font:700 24px Playpen,sans-serif;fill:var(--ink);text-anchor:middle}
+.clue{transition:opacity .2s}.clue.off{opacity:.25}
+.bad{animation:blink .5s 3 alternate}@keyframes blink{to{opacity:.2}}
+#bee{transition:transform .34s ease-in-out}
+.strip{display:flex;flex-wrap:wrap;gap:7px;justify-content:center;min-height:62px;width:100%}
+.card{width:54px;height:58px;display:grid;place-items:center;position:relative}.card svg{width:34px}.card i{position:absolute;right:-7px;top:-9px;background:var(--red);color:#fff;border-radius:50%;width:27px;height:27px;font:800 17px/27px Playpen,sans-serif}
+.card.hole{border-style:dashed;background:#0000;opacity:.55}.card.wrong{background:#ffc9c4;border-color:var(--red)}.card.now{background:var(--sun)}
+.pad{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}.pad .tool{width:66px;height:62px}.pad .fly{background:#37b35a;color:#fff;width:96px}
+.jars{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 14px;--n:4;max-width:calc(var(--n)*146px)}
+.jar{width:min(22%,120px);width:min(calc(100cqw/var(--n) - 16px),calc((100cqh/var(--m) - 14px)*var(--q)),128px);transition:transform .18s}.jar.up{transform:translateY(-16px) rotate(-4deg)}
+.opts{display:flex;gap:14px;justify-content:center;width:100%}
+.opt{width:clamp(70px,22%,150px);min-height:84px;display:grid;place-items:center;font-size:38px;font-weight:800;padding:6px}.opt.out{opacity:.3}.opt.yes{background:var(--sun)}
+.no{animation:shake .35s}@keyframes shake{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+.pop{animation:pop .5s}@keyframes pop{from{transform:scale(.3)}70%{transform:scale(1.12)}}
+.prize{width:min(60%,300px);width:min(60cqw,65cqh,300px);animation:stick .7s cubic-bezier(.3,1.5,.5,1)}@keyframes stick{from{transform:translateY(-60px) rotate(40deg) scale(1.9);opacity:0}}
+
+/* планшет вертикально и телефон: блокнот с верхней пружиной */
+@media(max-width:940px){
+ .book{grid-template-columns:minmax(0,1fr);grid-template-rows:auto 30px minmax(0,1fr)}
+ .l{border-radius:22px 22px 0 0;padding:16px 20px 10px;box-shadow:none}.r{border-radius:0 0 22px 22px;padding:10px 20px 18px;box-shadow:0 7px 0 #1e5c46}
+ .coil{box-shadow:none;background:radial-gradient(circle at 50% 5px,#1e5c46 4px,#0000 4.6px),radial-gradient(circle at 50% calc(100% - 5px),#1e5c46 4px,#0000 4.6px),linear-gradient(90deg,#0000 38%,#e9edf2 38% 48%,#8b95a8 48% 60%,#0000 60%),linear-gradient(#e8e3d2,var(--paper) 40% 60%,#e8e3d2);background-size:34px 100%,34px 100%,34px 100%,100% 100%}
+ .foot{margin:0;grid-template-columns:1fr auto;align-items:center;min-height:68px}.foot.fin{grid-template-columns:1fr}
+ .prize{width:min(60%,260px);width:min(60cqw,48cqh,260px)}.foot.fin{gap:9px}.go{min-height:58px}
+ .album{container-type:inline-size;flex:none}.spots{grid-template-columns:repeat(9,1fr);height:auto}.spots button,.spots span{width:min(100%,76px)}
+ .tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.tile>svg{width:min(100%,9.6vh)}.tile{padding:8px;gap:3px}.tiles{gap:12px}
+}
+@media(max-width:560px){.work{min-height:max(108vw,400px)}.foot{min-height:0}.book{padding:8px}.l,.r{padding-left:12px;padding-right:12px}.spots{grid-template-columns:repeat(6,1fr)}.tile small{font-size:14px}.lv{width:44px;height:44px}.pad .tool{width:52px}.pad .fly{width:70px}.card{width:46px;height:50px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
